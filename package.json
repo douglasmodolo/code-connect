@@ -1,0 +1,19 @@
+{
+  "name": "code-connect",
+  "private": true,
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "web:dev": "pnpm --filter web dev",
+    "web:build": "pnpm --filter web build",
+    "web:lint": "pnpm --filter web lint",
+    "web:preview": "pnpm --filter web preview",
+    "api:dev": "cd apps/api && ./mvnw spring-boot:run",
+    "api:build": "cd apps/api && ./mvnw package -DskipTests",
+    "api:test": "cd apps/api && ./mvnw test",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres"
+  }
+}

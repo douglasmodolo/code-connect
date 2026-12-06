@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: 'postgres:17'
+    container_name: codeconnect-postgres
+    environment:
+      POSTGRES_DB: codeconnect
+      POSTGRES_USER: codeconnect
+      POSTGRES_PASSWORD: codeconnect
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:
