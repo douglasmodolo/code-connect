@@ -1,16 +1,12 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import App from './App'
+import { routes } from './routes'
 
-describe('App', () => {
-  it('incrementa o contador ao clicar no botão', async () => {
-    const user = userEvent.setup()
-    render(<App />)
+describe('routes', () => {
+  it.each(['/', '/login'])('shows the login screen at %s', async (path) => {
+    render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />)
 
-    const button = screen.getByRole('button', { name: /count is 0/i })
-    await user.click(button)
-
-    expect(button).toHaveTextContent('Count is 1')
+    expect(await screen.findByRole('heading', { name: 'Login' })).toBeInTheDocument()
   })
 })
